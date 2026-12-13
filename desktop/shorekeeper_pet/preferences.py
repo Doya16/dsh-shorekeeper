@@ -225,8 +225,21 @@ class Preferences(QDialog):
     def preview(self,mode):
         view=CardPreview(self.pet,mode); self.previews[mode]=view; return view
     def select_page(self,title):
+        """A top-level tab, or a 拓展功能 feature by its name (opens its 设置 tab)."""
         for index in range(self.tabs.count()):
-            if self.tabs.tabText(index)==title: self.tabs.setCurrentIndex(index); break
+            if self.tabs.tabText(index)==title: self.tabs.setCurrentIndex(index); return
+        from .extensions import TITLES
+        if title in TITLES: self.tabs.setCurrentWidget(self.extensions); self.extensions.select(TITLES[title],'设置')
+    def pages(self):
+        """Every settings page, with the 拓展功能 sub-tabs in place of their container."""
+        result=[]
+        for index in range(self.tabs.count()):
+            widget=self.tabs.widget(index)
+            result+=list(self.extensions.settings_pages.values()) if widget is self.extensions else [widget]
+        return result
+    def current_page(self):
+        widget=self.tabs.currentWidget()
+        return self.extensions.current_widget() if widget is self.extensions else widget
 
     def tab(self,title):
         page=Page(); self.tabs.addTab(page.scroll,title); return page
