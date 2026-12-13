@@ -230,6 +230,12 @@ class Preferences(QDialog):
 
     def tab(self,title):
         page=Page(); self.tabs.addTab(page.scroll,title); return page
+    def new_page(self):
+        """An empty settings page (a 拓展功能 package fills it with its own controls)."""
+        return Page()
+    def page_added(self,scroll):
+        for combo in scroll.findChildren(QComboBox): widen(combo)
+        if self.isVisible(): QTimer.singleShot(0,self.fit_pages)
     def combo(self,key,names):
         control=QComboBox()
         for name in names: control.addItem(name,name)
