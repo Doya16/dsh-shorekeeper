@@ -77,6 +77,23 @@ test('HTTP actions require Harness authentication and same-origin anti-CSRF toke
   assert.equal((await post({action:'exec',command:'anything'})).status,400);
 });
 
+test('DSH 0.2.3+ host: the web server admits the request and passes the peer (no requestRejection)',async t=>{
+  const {hostRejection}=await import('../lib/index.js');
+  assert.equal(hostRejection({requestRejection:()=>403},{headers:{}},{id:'p'}),403);
+  assert.equal(hostRejection({admit:()=>({rejection:401})},{headers:{}},{id:'p'}),undefined);
+  assert.equal(hostRejection({admit:()=>({rejection:403})},{headers:{}}),403);
+  assert.equal(hostRejection({admit:()=>({peer:{id:'p'}})},{headers:{}}),undefined);
+  assert.equal(hostRejection({},{headers:{}}),503);
+  const manager={status:async()=>({installed:true})};
+  const connection={admit:()=>{throw new Error('the host already admitted this request');}};
+  const handler=createHandler(manager,connection,'test-nonce',Buffer.from('icon'));
+  const peer={id:'browser'};
+  const server=createServer((req,res)=>handler(req,res,req.headers.cookie==='session=ok'?peer:undefined).catch(()=>{res.statusCode=500;res.end();}));server.listen(0,'127.0.0.1');await once(server,'listening');t.after(()=>server.close());
+  const base=`http://127.0.0.1:${server.address().port}/shorekeeper-full`;
+  assert.equal((await(await fetch(base+'/status',{headers:{cookie:'session=ok'}})).json()).token,'test-nonce');
+  assert.equal((await fetch(base+'/status')).status,500);
+});
+
 test('actual rc.5 event fixture reaches reading, writing and completion without retaining content',async()=>{
   const {PetState}=await import('../lib/state.js');const events=JSON.parse(await readFile(new URL('./fixtures/harness-rc5-events.json',import.meta.url),'utf8'));
   const state=new PetState();const phases=new Set();
