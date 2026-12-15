@@ -1,7 +1,7 @@
 {
   "version": "1.2.11",
-  "bytes": 240133676,
-  "sha256": "525bab71a4475f92ce1f688122fc365e8139165ecc2061187f2ab39257b79b27",
+  "bytes": 240138047,
+  "sha256": "692d6bfbb96923b7666398756e6f74a3bcfe45152ee32c4cbcbe741f260a3bc9",
   "url": "https://github.com/Doya16/dsh-shorekeeper/releases/download/v1.2.11/Shorekeeper-Windows-v1.2.11.zip",
   "program": {
     "schema": 1,
@@ -11,21 +11,21 @@
     "bridge_protocol": 1,
     "patch": {
       "name": "Shorekeeper-Program-Update-v1.2.11.zip",
-      "bytes": 125033198,
-      "sha256": "627dc7ade45e9335ed27ec5888b1a775b4f6a4d485092b6b43b5ed43498d95ae"
+      "bytes": 125038046,
+      "sha256": "c6ff8d3c1964bedfbcf895d4d3c30126678a76231d7ed07e659f0b44bca82fa6"
     },
     "files": {
       "\u5b88\u5cb8\u4ebaDeepSeek\u684c\u5ba0\u542f\u52a8.exe": {
-        "bytes": 8599139,
-        "sha256": "f3a17ac5d798826bf2f18eb648dc4edf064c42b83c27707704691ec12faa53cb"
+        "bytes": 8599580,
+        "sha256": "5c37459748d0b26b31d5dacfa163712a2117ed2c06bb325424fbf509e00d92d2"
       },
       "tools/shorekeeper-updater.exe": {
-        "bytes": 8607013,
-        "sha256": "be80304fccba8c24347e34bf62ded1958f5120b77f62d09f156927cc803824ec"
+        "bytes": 8605661,
+        "sha256": "5a2699c799192385a05f580456495ea13d1f095dd6fe347c11be2740c915ac50"
       },
       "BUILD_INFO.json": {
         "bytes": 469,
-        "sha256": "98bfd9c5d668e4cc405e515f31bc6a3c51c69e7ed7bda490ee6db3ac91912583"
+        "sha256": "259a383322a91a0d5f80fc6b341c0bc07bcb37ef10b30a6a116ac479ad789792"
       },
       "resources/icons/app.ico": {
         "bytes": 162379,
@@ -40,12 +40,12 @@
         "sha256": "73dbeeec887a3a0bb1faf808a30eaf501554c9a4d30a167de473f136a73f6d05"
       },
       ".programs/1.2.11/\u5b88\u5cb8\u4ebaDeepSeek\u684c\u5ba0\u542f\u52a8.exe": {
-        "bytes": 5799540,
-        "sha256": "c9403c8afaab6c92165bad3b23103bdc18af62453c0e657fadb5736bd271a40a"
+        "bytes": 5799620,
+        "sha256": "bdc6706fff2373217ad62703cea720a1310b8e88726bfad8af7d9d947de8497e"
       },
       ".programs/1.2.11/_internal/base_library.zip": {
         "bytes": 1333490,
-        "sha256": "16756557699960edf0882f156c4be6ff5065a97661336ce130c9aec0505f8656"
+        "sha256": "f6a4c8e14a502c36085691f6991aabe82c392f565540c1ecfaac16a878226654"
       },
       ".programs/1.2.11/_internal/libcrypto-3-x64.dll": {
         "bytes": 8003376,
@@ -1160,8 +1160,8 @@
         "sha256": "b4d62f580518f333dc283ad937878edb32601c0785873be8f78116cea0aee3c2"
       },
       "shorekeeper_pet/config_io.py": {
-        "bytes": 10125,
-        "sha256": "dfd9d5dbd30c2514759361cee0c1b26e41bec257885a039180f03e43655b0794"
+        "bytes": 10370,
+        "sha256": "bcaedcc12a01aa45546a241439eccbd80eec9119feadadd4ea460c40105f80eb"
       },
       "shorekeeper_pet/control_guard.py": {
         "bytes": 853,
@@ -1362,6 +1362,22 @@
       "shorekeeper_pet/__main__.py": {
         "bytes": 80,
         "sha256": "3693716284d02af54f8e65876b60da66c85827136ebd6da842849421778389ec"
+      },
+      "shorekeeper_pet/extension_docs/chat-input.md": {
+        "bytes": 1116,
+        "sha256": "4771135beac852e17cf43f9f8b84efec2268c5599e8ef57222b3dc890c338c91"
+      },
+      "shorekeeper_pet/extension_docs/chat-model.md": {
+        "bytes": 1406,
+        "sha256": "9350e4942266b19812827bab03d19f3232ff7dccf4517d6bf39c4539c1270761"
+      },
+      "shorekeeper_pet/extension_docs/external-interface.md": {
+        "bytes": 1230,
+        "sha256": "604995c7d02404672dc6befeedfdb5716a6631079b779020dab5bc3d6ee7ecdf"
+      },
+      "shorekeeper_pet/extension_docs/voice-commands.md": {
+        "bytes": 1114,
+        "sha256": "c19109e37325ca76b2785abd1a0d4e1589a01309201fefa335ddc53c0426e6e2"
       }
     }
   }
