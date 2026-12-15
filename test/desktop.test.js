@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp,mkdir,readFile,writeFile,rm,stat} from 'node:fs/promises';
+import {mkdtemp,mkdir,readFile,writeFile,rm,stat,readdir} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
@@ -25,7 +25,7 @@ test('download accepts only pinned project release, verifies size/hash and retri
   assert.throws(()=>validateManifest({...manifest,url:'https://example.org/evil.zip'}));
 });
 
-test('install and update preserve all user data, retain rollback folder and never replace old program with imported code',async t=>{
+test('install and update preserve all user data, never pile up rollback folders and never replace old program with imported code',async t=>{
   const dir=await workspace(t);
   const manager=new DesktopManager(dir,manifest,{platform:'win32',arch:'x64',download:async(_,target)=>writeFile(target,bytes),extract:makeRuntime});
   await manager.install();assert.equal((await manager.status()).version,'1.1.0');
@@ -36,6 +36,8 @@ test('install and update preserve all user data, retain rollback folder and neve
   for(const name of ['assets/custom/a.gif','audio/custom.ogg','fonts/custom.ttf','exports/profile.zip'])assert.ok((await stat(join(manager.root,name))).size);
   assert.equal(await readFile(join(manager.root,EXE),'utf8'),'NEW PROGRAM');
   assert.equal((await manager.status()).source,'mirror');
+  await mkdir(join(manager.base,'previous-1700000000000'),{recursive:true});await manager.install('mirror');  // one left by an earlier version too
+  assert.deepEqual((await readdir(manager.base)).filter(name=>name.startsWith('previous-')),[]);
   await manager.dispose();assert.ok((await stat(join(manager.root,'settings.json'))).isFile());
 });
 
